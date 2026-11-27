@@ -1,0 +1,148 @@
+.testimonial {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 60px;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  text-align: center;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+
+  @media (max-width: 768px) {
+    padding: 52px 44px;
+  }
+
+  @media (max-width: 576px) {
+    padding: 40px 36px;
+  }
+
+  .nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 8px;
+    transition: color 0.2s ease;
+
+    @media (max-width: 576px) {
+      font-size: 20px;
+      padding: 4px;
+    }
+
+    &:hover {
+      color: var(--text-primary);
+    }
+
+    &.left {
+      left: 20px;
+
+      @media (max-width: 768px) {
+        left: 8px;
+      }
+    }
+
+    &.right {
+      right: 20px;
+
+      @media (max-width: 768px) {
+        right: 8px;
+      }
+    }
+  }
+
+  .stars {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    color: #f5a623;
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  .author {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+
+    @media (max-width: 576px) {
+      margin-bottom: 18px;
+    }
+  }
+
+  blockquote {
+    max-width: 760px;
+    margin: 0 auto 32px;
+    font-family: serif;
+    font-size: 28px;
+    line-height: 1.45;
+    font-weight: 400;
+    color: var(--text-primary);
+    word-break: break-word;
+
+    @media (max-width: 768px) {
+      font-size: 21px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 576px) {
+      font-size: 18px;
+      line-height: 1.4;
+      margin-bottom: 20px;
+    }
+  }
+
+  .product-box {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-primary);
+
+    img {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      background-color: var(--bg-surface);
+      margin-bottom: 12px;
+
+      @media (max-width: 576px) {
+        width: 60px;
+        height: 60px;
+      }
+    }
+
+    h4 {
+      margin: 0 0 4px;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    span {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+  }
+}
+
+.content {
+  animation: fadeSlide 0.4s ease;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateX(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

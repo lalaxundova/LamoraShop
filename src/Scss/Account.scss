@@ -1,0 +1,111 @@
+.account-page {
+  min-height: 80vh;
+  padding: 40px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(180deg, #fcfaf4 0%, #ffffff 100%);
+  overflow-x: hidden;
+
+  @media (max-width: 576px) {
+    min-height: auto;
+    padding: 28px 14px;
+  }
+
+  .account-box {
+    width: 100%;
+    max-width: 440px;
+    min-width: 0;
+    background-color: #ffffff;
+    padding: 38px 32px;
+    border-radius: 16px;
+    border: 1px solid #eadcb2;
+    box-shadow: 0 14px 35px rgba(193, 173, 113, 0.18);
+    text-align: center;
+
+    @media (max-width: 576px) {
+      max-width: 100%;
+      padding: 26px 18px;
+      border-radius: 12px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #2c2615;
+      word-break: break-word;
+
+      @media (max-width: 576px) {
+        font-size: 23px;
+        margin-bottom: 16px;
+      }
+    }
+
+    p {
+      margin: 10px 0;
+      font-size: 15px;
+      color: #5c5338;
+      word-break: break-word;
+
+      @media (max-width: 576px) {
+        font-size: 14px;
+        margin: 8px 0;
+      }
+
+      strong {
+        color: #2c2615;
+      }
+    }
+
+    .account-link {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 11px 22px;
+      background: linear-gradient(135deg, #c1ad71 0%, #a89250 100%);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: opacity 0.25s ease;
+
+      @media (max-width: 576px) {
+        width: 100%;
+        margin-top: 14px;
+        padding: 11px 16px;
+      }
+
+      &:hover {
+        opacity: 0.94;
+      }
+    }
+
+    .logout-btn {
+      margin-top: 22px;
+      padding: 11px 24px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #c1ad71 0%, #a89250 100%);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.25s ease, transform 0.2s ease;
+
+      @media (max-width: 576px) {
+        width: 100%;
+        margin-top: 14px;
+        padding: 11px 16px;
+      }
+
+      &:hover {
+        opacity: 0.94;
+      }
+
+      &:active {
+        transform: scale(0.99);
+      }
+    }
+  }
+}

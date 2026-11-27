@@ -1,0 +1,228 @@
+.checkout-wrap {
+  min-height: 80vh;
+  padding: 40px 16px;
+  background: #f4f3ef;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+
+  @media (max-width: 576px) {
+    min-height: auto;
+    padding: 24px 12px;
+  }
+
+  .checkout-box {
+    width: 100%;
+    max-width: 520px;
+    min-width: 0;
+    background: #fff;
+    padding: 28px;
+    border-top: 3px solid #c1ad71;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+
+    @media (max-width: 576px) {
+      padding: 20px 16px;
+    }
+
+    &.center {
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      color: #111;
+      word-break: break-word;
+
+      @media (max-width: 576px) {
+        font-size: 19px;
+      }
+    }
+
+    .sub {
+      margin: 0 0 20px;
+      font-size: 13px;
+      color: #777;
+      word-break: break-word;
+
+      @media (max-width: 576px) {
+        margin-bottom: 16px;
+      }
+    }
+
+    h3 {
+      margin: 20px 0 10px;
+      font-size: 12px;
+      color: #333;
+      letter-spacing: 0.6px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      min-width: 0;
+      height: 38px;
+      padding: 0 10px;
+      border: 1px solid #ddd;
+      font-size: 13px;
+      outline: none;
+
+      @media (max-width: 576px) {
+        height: 40px;
+        font-size: 14px;
+      }
+
+      &:focus {
+        border-color: #c1ad71;
+      }
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+
+      @media (max-width: 576px) {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: 1.3fr 0.8fr 1fr;
+      gap: 10px;
+
+      @media (max-width: 576px) {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    .card-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pay-types {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 12px;
+      font-size: 13px;
+
+      @media (max-width: 576px) {
+        gap: 12px 18px;
+      }
+
+      label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+
+        input {
+          width: auto;
+          height: auto;
+          accent-color: #c1ad71;
+        }
+      }
+    }
+
+    .paypal-note {
+      padding: 12px;
+      background: #faf9f5;
+      border: 1px solid #ece7d8;
+      font-size: 13px;
+      color: #555;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    .summary-card {
+      border: 1px solid #e5e3dc;
+
+      .line {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        font-size: 13px;
+        color: #666;
+        border-bottom: 1px solid #f0efe9;
+
+        span:last-child {
+          text-align: right;
+          word-break: break-word;
+        }
+      }
+
+      .big-total {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 16px 12px;
+
+        span {
+          background: #c1ad71;
+          color: #fff;
+          font-size: 11px;
+          font-weight: 700;
+          padding: 3px 6px;
+        }
+
+        strong {
+          font-size: 24px;
+          color: #111;
+
+          @media (max-width: 576px) {
+            font-size: 20px;
+          }
+        }
+      }
+
+      .ssl {
+        background: #eceae3;
+        padding: 7px;
+        text-align: center;
+        font-size: 11px;
+        color: #555;
+      }
+    }
+
+    .err {
+      color: #b91c1c;
+      font-size: 13px;
+      margin: 12px 0 0;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      height: 44px;
+      margin-top: 16px;
+      background: #c1ad71;
+      color: #fff;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+
+      &:hover {
+        background: #111;
+      }
+    }
+  }
+}

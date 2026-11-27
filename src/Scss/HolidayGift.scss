@@ -1,0 +1,156 @@
+.holiday-gift-section {
+  width: 100%;
+  padding: 80px 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+
+  @media (max-width: 768px) {
+    padding: 50px 0;
+  }
+
+  @media (max-width: 576px) {
+    padding: 38px 0;
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+
+    @media (max-width: 576px) {
+      padding: 0 16px;
+    }
+  }
+
+  .holiday-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    align-items: center;
+
+    @media (max-width: 1100px) {
+      gap: 40px;
+    }
+
+    @media (max-width: 968px) {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .holiday-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      min-width: 0;
+
+      @media (max-width: 576px) {
+        gap: 12px;
+      }
+
+      .image-card {
+        width: 100%;
+        height: 500px;
+        background-color: var(--bg-surface);
+        overflow: hidden;
+        min-width: 0;
+
+        @media (max-width: 1100px) {
+          height: 400px;
+        }
+
+        @media (max-width: 968px) {
+          height: 360px;
+        }
+
+        @media (max-width: 576px) {
+          height: 240px;
+        }
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+          transition: transform 0.5s ease;
+
+          &:hover {
+            transform: scale(1.03);
+          }
+        }
+      }
+    }
+
+    .holiday-content {
+      max-width: 450px;
+      min-width: 0;
+
+      @media (max-width: 968px) {
+        max-width: 100%;
+      }
+
+      h2 {
+        font-family: serif;
+        font-size: 42px;
+        font-weight: 400;
+        color: var(--text-primary);
+        margin-bottom: 20px;
+        line-height: 1.2;
+        word-break: break-word;
+
+        @media (max-width: 1100px) {
+          font-size: 34px;
+        }
+
+        @media (max-width: 768px) {
+          font-size: 28px;
+          margin-bottom: 14px;
+        }
+
+        @media (max-width: 576px) {
+          font-size: 24px;
+        }
+      }
+
+      p {
+        font-size: 14px;
+        color: var(--text-muted);
+        line-height: 1.6;
+        margin-bottom: 30px;
+        word-break: break-word;
+
+        @media (max-width: 576px) {
+          font-size: 13px;
+          margin-bottom: 22px;
+        }
+      }
+
+      .holiday-btn {
+        display: inline-block;
+        border: 1px solid var(--text-primary);
+        padding: 12px 30px;
+        color: var(--text-primary);
+        text-decoration: none;
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        font-weight: 500;
+        background: transparent;
+        transition: all 0.3s ease;
+
+        @media (max-width: 576px) {
+          width: 100%;
+          text-align: center;
+          padding: 11px 20px;
+          letter-spacing: 1px;
+        }
+
+        &:hover {
+          background-color: var(--btn-bg);
+          border-color: var(--btn-bg);
+          color: var(--btn-text);
+        }
+      }
+    }
+  }
+}

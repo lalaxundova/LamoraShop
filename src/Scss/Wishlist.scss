@@ -1,0 +1,220 @@
+.wishlist-page {
+  overflow-x: hidden;
+
+  .wishlist-banner {
+    height: 280px;
+    padding: 0 16px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    @media (max-width: 768px) {
+      height: 210px;
+    }
+
+    @media (max-width: 576px) {
+      height: 180px;
+    }
+
+    h1 {
+      font-size: 38px;
+      font-weight: 400;
+      color: #111;
+      margin-bottom: 10px;
+
+      @media (max-width: 768px) {
+        font-size: 28px;
+      }
+
+      @media (max-width: 576px) {
+        font-size: 24px;
+      }
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+
+      a {
+        color: #111;
+        text-decoration: underline;
+      }
+
+      span,
+      p {
+        color: #666;
+        margin: 0;
+      }
+    }
+  }
+
+  .wishlist-container {
+    max-width: 1320px;
+    margin: 60px auto 90px;
+    padding: 0 20px;
+
+    @media (max-width: 768px) {
+      margin: 36px auto 60px;
+      padding: 0 16px;
+    }
+
+    .empty-text {
+      text-align: center;
+      color: #777;
+      font-size: 15px;
+      padding: 40px 0;
+    }
+
+    .wishlist-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+
+      @media (max-width: 1200px) {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+
+      @media (max-width: 992px) {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+
+      @media (max-width: 576px) {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .wish-card {
+        min-width: 0;
+
+        .img-box {
+          position: relative;
+          background: #f6f5f2;
+          overflow: hidden;
+          margin-bottom: 14px;
+
+          img {
+            width: 100%;
+            height: 310px;
+            object-fit: cover;
+            display: block;
+
+            @media (max-width: 992px) {
+              height: 260px;
+            }
+
+            @media (max-width: 576px) {
+              height: 280px;
+            }
+          }
+
+          .disc-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #111;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 9px;
+          }
+
+          .remove-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #fff;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+            color: #111;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            transition: all 0.2s ease;
+
+            &:hover {
+              background: #111;
+              color: #fff;
+            }
+          }
+        }
+
+        .title {
+          display: block;
+          font-size: 14px;
+          font-weight: 600;
+          color: #111;
+          text-decoration: none;
+          margin-bottom: 6px;
+          word-break: break-word;
+
+          &:hover {
+            color: #c1ad71;
+          }
+        }
+
+        .price {
+          font-size: 14px;
+          color: #111;
+          margin-bottom: 10px;
+
+          del {
+            color: #999;
+            margin-right: 6px;
+          }
+        }
+
+        .swatches {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+          margin-bottom: 10px;
+
+          .swatch {
+            width: 16px;
+            height: 16px;
+            border: 1px solid #ccc;
+            display: inline-block;
+          }
+        }
+
+        .sizes {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+
+          span {
+            min-width: 24px;
+            height: 24px;
+            padding: 0 6px;
+            border: 1px solid #ddd;
+            font-size: 11px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+
+            &:first-child {
+              border-color: #111;
+              font-weight: 600;
+            }
+          }
+        }
+      }
+    }
+  }
+}

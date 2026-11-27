@@ -1,0 +1,118 @@
+.not-found-page {
+  min-height: 70vh;
+  padding: 80px 20px;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow-x: hidden;
+
+  @media (max-width: 768px) {
+    min-height: 60vh;
+    padding: 56px 16px;
+  }
+
+  @media (max-width: 576px) {
+    min-height: auto;
+    padding: 44px 16px;
+  }
+
+  .not-found-container {
+    max-width: 620px;
+    width: 100%;
+    min-width: 0;
+
+    .error-code {
+      display: block;
+      font-size: clamp(96px, 16vw, 150px);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 4px;
+      color: #111;
+      margin-bottom: 24px;
+
+      @media (max-width: 576px) {
+        font-size: clamp(72px, 22vw, 96px);
+        letter-spacing: 2px;
+        margin-bottom: 16px;
+      }
+    }
+
+    h1 {
+      font-size: clamp(24px, 4vw, 38px);
+      font-weight: 400;
+      color: #111;
+      margin: 0 0 22px;
+      word-break: break-word;
+
+      @media (max-width: 576px) {
+        font-size: clamp(20px, 6vw, 24px);
+        margin-bottom: 16px;
+      }
+    }
+
+    .divider {
+      width: 64px;
+      height: 1px;
+      background-color: #e2e2e2;
+      margin: 0 auto 20px;
+
+      @media (max-width: 576px) {
+        margin-bottom: 16px;
+      }
+    }
+
+    .error-desc {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #777;
+      max-width: 420px;
+      margin: 0 auto 34px;
+      word-break: break-word;
+
+      @media (max-width: 576px) {
+        font-size: 13px;
+        margin-bottom: 24px;
+      }
+    }
+
+    .back-home-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border: 1px solid #111;
+      background-color: #fff;
+      color: #111;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1.4px;
+      transition: all 0.25s ease;
+
+      @media (max-width: 576px) {
+        width: 100%;
+        max-width: 280px;
+        padding: 12px 20px;
+        letter-spacing: 1px;
+      }
+
+      svg {
+        font-size: 15px;
+        transition: transform 0.25s ease;
+      }
+
+      &:hover {
+        background-color: #c1ad71;
+        border-color: #c1ad71;
+        color: #fff;
+
+        svg {
+          transform: translateX(4px);
+        }
+      }
+    }
+  }
+}
