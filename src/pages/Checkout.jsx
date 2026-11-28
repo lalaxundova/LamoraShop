@@ -1,36 +1,18 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { FiCheckCircle } from 'react-icons/fi';
+import Swal from 'sweetalert2';
+import { supabase } from '../services/supabase';
 import '../Scss/Checkout.scss';
 
-const RECOMMENDED_PRODUCTS = [
-  {
-    id: 1,
-    title: '18k Gold Vermeil Lotus Birthstone',
-    price: 60,
-    image:
-      'https://wpbingo-lamora.myshopify.com/cdn/shop/files/product-13-6.webp?v=1767775567&width=1200',
-  },
-  {
-    id: 2,
-    title: 'Minimalist Pearl Drop Earrings',
-    price: 45,
-    image:
-      'https://wpbingo-lamora.myshopify.com/cdn/shop/files/product-13-6.webp?v=1767775567&width=1200',
-  },
-  {
-    id: 3,
-    title: 'Layered Signet Ring Set',
-    price: 55,
-    image:
-      'https://wpbingo-lamora.myshopify.com/cdn/shop/files/product-13-6.webp?v=1767775567&width=1200',
-  },
-];
-
 const Checkout = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
+  const isAz = i18n.language?.toLowerCase().startsWith('az');
 
   const [cart] = useState(() => JSON.parse(localStorage.getItem('cart')) || []);
+  const [recommended, setRecommended] = useState([]);
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
@@ -40,100 +22,214 @@ const Checkout = () => {
   const [month, setMonth] = useState('01 - January');
   const [year, setYear] = useState('2026');
   const [cvv, setCvv] = useState('');
-  const [error, setError] = useState('');
-  const [needSignIn, setNeedSignIn] = useState(false);
   const [done, setDone] = useState(false);
+  const [confirmedOrder, setConfirmedOrder] = useState(null);
 
-  const total = cart.reduce((sum, item) => sum + item.price * (item.qty || 1), 0);
+  const total = cart.reduce(
+    (sum, item) => sum + Number(item.price || 0) * (item.qty || item.quantity || 1),
+    0
+  );
 
-  const checkSignedIn = () => {
-    return Boolean(
-      localStorage.getItem('currentUser') ||
-        localStorage.getItem('user') ||
-        localStorage.getItem('token')
-    );
+  useEffect(() => {
+    const loadRecommended = async () => {
+      const { data } = await supabase.from('products').select('*').limit(3);
+      if (data) {
+        setRecommended(
+          data.map((p) => ({
+            id: p.id,
+            title: isAz ? p.title_az || p.title_en || p.title : p.title_en || p.title_az || p.title,
+            price: Number(String(p.price ?? '').replace(/[^0-9.]/g, '')) || 0,
+            image: p.image,
+          }))
+        );
+      }
+    };
+    loadRecommended();
+  }, [isAz]);
+
+  const checkSignedIn = async () => {
+    const possibleKeys = [
+      'currentUser',
+      'user',
+      'loggedInUser',
+      'authUser',
+      'lamora_user',
+      'token',
+      'authToken',
+      'isLoggedIn',
+    ];
+
+    for (const key of possibleKeys) {
+      const val = localStorage.getItem(key) || sessionStorage.getItem(key);
+      if (val && val !== 'false' && val !== 'null' && val !== 'undefined') {
+        return true;
+      }
+    }
+
+    // Supabase Auth session yoxlanışı
+    try {
+      const { data } = await supabase.auth.getUser();
+      if (data?.user) return true;
+    } catch {
+      // ignore
+    }
+
+    return false;
   };
 
-  const openPaidWindow = (orderName, orderEmail, orderTotal) => {
-    const win = window.open('', '_blank');
-    if (!win) return;
-
-    win.document.write(`
-      <h2>Payment Completed (PAID)</h2>
-      <p>Customer: ${orderName} (${orderEmail})</p>
-      <p>Status: Already Paid</p>
-      <strong>Total Paid: $${orderTotal.toFixed(2)}</strong>
-    `);
-    win.document.close();
-  };
-
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
-    setNeedSignIn(false);
 
-    if (!checkSignedIn()) {
-      setNeedSignIn(true);
-      return setError(t('checkout.errSignIn', 'Sifariş üçün əvvəlcə sign-in etməlisən.'));
+    const signedIn = await checkSignedIn();
+    if (!signedIn) {
+      Swal.fire({
+        icon: 'warning',
+        title: isAz ? 'Giriş tələb olunur' : 'Sign In Required',
+        text: isAz
+          ? 'Sifarişi tamamlamaq üçün əvvəlcə hesabınıza daxil olmalısınız.'
+          : 'You must sign in before completing your order.',
+        confirmButtonText: isAz ? 'Daxil ol (Sign In)' : 'Go to Sign In',
+        confirmButtonColor: '#111',
+        showCancelButton: true,
+        cancelButtonText: isAz ? 'Bağla' : 'Cancel',
+      }).then((res) => {
+        if (res.isConfirmed) navigate('/login');
+      });
+      return;
     }
+
     if (cart.length === 0) {
-      return setError(t('checkout.errEmptyCart', 'Səbət boşdur.'));
-    }
-    if (!firstName || !lastName || !email) {
-      return setError(t('checkout.errFields', 'Ad, soyad və email yaz.'));
-    }
-    if (method === 'card' && (!cardName || cardNumber.length < 12 || !cvv)) {
-      return setError(t('checkout.errCard', 'Kart məlumatlarını tam yazın.'));
+      Swal.fire({
+        icon: 'error',
+        title: isAz ? 'Səbət boşdur' : 'Cart is Empty',
+        text: isAz ? 'Sifariş vermək üçün səbətə məhsul əlavə edin.' : 'Please add items to your cart first.',
+        confirmButtonColor: '#111',
+      });
+      return;
     }
 
-    const orders = JSON.parse(localStorage.getItem('orders')) || [];
-    orders.unshift({
+    if (!firstName.trim() || !lastName.trim() || !email.trim()) {
+      Swal.fire({
+        icon: 'warning',
+        title: isAz ? 'Məlumatlar tam deyil' : 'Missing Information',
+        text: isAz ? 'Ad, soyad və e-poçt ünvanını daxil edin.' : 'Please enter your first name, last name, and email.',
+        confirmButtonColor: '#111',
+      });
+      return;
+    }
+
+    const cleanCardNum = cardNumber.replace(/\s+/g, '');
+    if (method === 'card' && (!cardName.trim() || cleanCardNum.length < 12 || cvv.trim().length < 3)) {
+      Swal.fire({
+        icon: 'warning',
+        title: isAz ? 'Kart məlumatları natamamdır' : 'Incomplete Card Details',
+        text: isAz
+          ? 'Kart sahibinin adını, minimum 12 rəqəmli kart nömrəsini və CVV kodunu düzgün yazın.'
+          : 'Please enter cardholder name, valid card number (min 12 digits), and CVV.',
+        confirmButtonColor: '#111',
+      });
+      return;
+    }
+
+    const newOrder = {
       id: Date.now(),
-      name: `${firstName} ${lastName}`,
-      email,
-      method,
+      name: `${firstName.trim()} ${lastName.trim()}`,
+      email: email.trim(),
+      method: method === 'card' ? 'Credit Card' : 'PayPal',
       items: cart,
       total,
-      status: 'paid',
-    });
+      status: 'PAID',
+      date: new Date().toLocaleDateString(),
+    };
 
+    const orders = JSON.parse(localStorage.getItem('orders')) || [];
+    orders.unshift(newOrder);
     localStorage.setItem('orders', JSON.stringify(orders));
     localStorage.setItem('cart', JSON.stringify([]));
     window.dispatchEvent(new Event('cartChanged'));
 
+    setConfirmedOrder(newOrder);
     setDone(true);
-    openPaidWindow(`${firstName} ${lastName}`, email, total);
+
+    Swal.fire({
+      icon: 'success',
+      title: isAz ? 'Ödəniş Tamamlandı!' : 'Payment Completed!',
+      text: isAz
+        ? 'Sifarişiniz uğurla rəsmiləşdirildi.'
+        : 'Your order has been paid and confirmed.',
+      confirmButtonColor: '#111',
+      timer: 2000,
+      showConfirmButton: false,
+    });
   };
 
-  if (done) {
+  if (done && confirmedOrder) {
     return (
       <div className="checkout-wrap">
-        <div className="checkout-box center">
-          <h2>{t('checkout.confirmedTitle', 'Order Confirmed')}</h2>
-          <p>
-            {t('checkout.confirmedMsg', 'Sifarişin qəbul olundu. Total:')}{' '}
-            ${total.toFixed(2)}
-          </p>
-          <Link to="/shop" className="checkout-btn link-btn">
-            {t('checkout.backToShop', 'Back to Shop')}
-          </Link>
-
-          <div className="recommended-section">
-            <h3>{t('checkout.recommendedTitle', 'Recommended Products')}</h3>
-            <div className="recommended-grid">
-              {RECOMMENDED_PRODUCTS.map((item) => (
-                <Link
-                  key={item.id}
-                  to={`/productdetails/${item.id}`}
-                  className="recommended-card"
-                >
-                  <img src={item.image} alt={item.title} />
-                  <h4>{item.title}</h4>
-                  <span>${item.price.toFixed(2)}</span>
-                </Link>
-              ))}
+        <div className="checkout-box confirmed-container">
+          <div className="paid-receipt-card">
+            <div className="paid-badge">
+              <FiCheckCircle />
+              <span>{isAz ? 'ÖDƏNİLİB (PAID)' : 'PAID'}</span>
             </div>
+
+            <h2>{isAz ? 'Sifarişiniz Təsdiqləndi!' : t('checkout.confirmedTitle', 'Order Confirmed')}</h2>
+            <p className="confirm-sub">
+              {isAz
+                ? 'Ödənişiniz uğurla qəbul edildi. Sifariş detalları aşağıdadır:'
+                : 'Your payment has been processed successfully. Here are your receipt details:'}
+            </p>
+
+            <div className="receipt-details">
+              <div className="r-row">
+                <span>{isAz ? 'Sifariş №:' : 'Order ID:'}</span>
+                <strong>#{confirmedOrder.id}</strong>
+              </div>
+              <div className="r-row">
+                <span>{isAz ? 'Müştəri:' : 'Customer:'}</span>
+                <strong>{confirmedOrder.name}</strong>
+              </div>
+              <div className="r-row">
+                <span>{isAz ? 'E-poçt:' : 'Email:'}</span>
+                <strong>{confirmedOrder.email}</strong>
+              </div>
+              <div className="r-row">
+                <span>{isAz ? 'Ödəniş üsulu:' : 'Payment Method:'}</span>
+                <strong>{confirmedOrder.method}</strong>
+              </div>
+              <div className="r-row total-row">
+                <span>{isAz ? 'Ödənilmiş məbləğ:' : 'Total Paid:'}</span>
+                <strong>${Number(confirmedOrder.total).toFixed(2)}</strong>
+              </div>
+            </div>
+
+            <Link to="/shop" className="checkout-btn link-btn">
+              {isAz ? 'Mağazaya Qayıt' : t('checkout.backToShop', 'Back to Shop')}
+            </Link>
           </div>
+
+          {recommended.length > 0 && (
+            <div className="recommended-section">
+              <h3>{isAz ? 'Sizin Üçün Tövsiyə Olunanlar' : 'Recommended Products'}</h3>
+              <div className="recommended-grid">
+                {recommended.map((item) => (
+                  <Link
+                    key={item.id}
+                    to={`/productdetails/${item.id}`}
+                    className="recommended-card"
+                  >
+                    <div className="rec-img-wrap">
+                      <img src={item.image} alt={item.title} />
+                    </div>
+                    <div className="rec-info">
+                      <h4>{item.title}</h4>
+                      <span>${item.price.toFixed(2)}</span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     );
@@ -142,34 +238,36 @@ const Checkout = () => {
   return (
     <div className="checkout-wrap">
       <form className="checkout-box" onSubmit={handleSubmit}>
-        <h1>{t('checkout.title', 'Lamora Checkout')}</h1>
+        <h1>{isAz ? 'Lamora Ödəniş' : t('checkout.title', 'Lamora Checkout')}</h1>
         <p className="sub">
-          {t('checkout.subtitle', 'Complete your order details below.')}
+          {isAz
+            ? 'Sifarişi tamamlamaq üçün məlumatları doldurun.'
+            : t('checkout.subtitle', 'Complete your order details below.')}
         </p>
 
-        <h3>{t('checkout.contactTitle', 'CONTACT INFORMATION')}</h3>
+        <h3>{isAz ? 'ƏLAQƏ MƏLUMATLARI' : t('checkout.contactTitle', 'CONTACT INFORMATION')}</h3>
         <div className="row-2">
           <input
             type="text"
-            placeholder={t('checkout.firstName', 'First Name')}
+            placeholder={isAz ? 'Ad' : t('checkout.firstName', 'First Name')}
             value={firstName}
             onChange={(e) => setFirstName(e.target.value)}
           />
           <input
             type="text"
-            placeholder={t('checkout.lastName', 'Last Name')}
+            placeholder={isAz ? 'Soyad' : t('checkout.lastName', 'Last Name')}
             value={lastName}
             onChange={(e) => setLastName(e.target.value)}
           />
         </div>
         <input
           type="email"
-          placeholder={t('checkout.email', 'Email')}
+          placeholder={isAz ? 'E-poçt' : t('checkout.email', 'Email')}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
 
-        <h3>{t('checkout.paymentTitle', 'PAYMENT INFORMATION')}</h3>
+        <h3>{isAz ? 'ÖDƏNİŞ MƏLUMATLARI' : t('checkout.paymentTitle', 'PAYMENT INFORMATION')}</h3>
         <div className="pay-types">
           <label>
             <input
@@ -177,7 +275,7 @@ const Checkout = () => {
               checked={method === 'card'}
               onChange={() => setMethod('card')}
             />
-            {t('checkout.creditCard', 'Credit Card')}
+            {isAz ? 'Kredit Kartı' : t('checkout.creditCard', 'Credit Card')}
           </label>
           <label>
             <input
@@ -193,13 +291,14 @@ const Checkout = () => {
           <div className="card-inputs">
             <input
               type="text"
-              placeholder={t('checkout.nameOnCard', 'Name on card')}
+              placeholder={isAz ? 'Kart üzərindəki ad' : t('checkout.nameOnCard', 'Name on card')}
               value={cardName}
               onChange={(e) => setCardName(e.target.value)}
             />
             <input
               type="text"
-              placeholder={t('checkout.cardNumber', 'Credit card number')}
+              placeholder={isAz ? 'Kart nömrəsi (16 rəqəm)' : t('checkout.cardNumber', 'Credit card number')}
+              maxLength={19}
               value={cardNumber}
               onChange={(e) => setCardNumber(e.target.value)}
             />
@@ -227,7 +326,7 @@ const Checkout = () => {
               </select>
               <input
                 type="text"
-                placeholder={t('checkout.cvv', 'CVV Code')}
+                placeholder={t('checkout.cvv', 'CVV')}
                 maxLength={4}
                 value={cvv}
                 onChange={(e) => setCvv(e.target.value)}
@@ -236,14 +335,14 @@ const Checkout = () => {
           </div>
         ) : (
           <p className="paypal-note">
-            {t('checkout.paypalNote', 'You will pay via PayPal.')}
+            {isAz ? 'Ödəniş PayPal vasitəsilə tamamlanacaq.' : t('checkout.paypalNote', 'You will pay via PayPal.')}
           </p>
         )}
 
-        <h3>{t('checkout.summaryTitle', 'ORDER SUMMARY')}</h3>
+        <h3>{isAz ? 'SİFARİŞ XÜLASƏSİ' : t('checkout.summaryTitle', 'ORDER SUMMARY')}</h3>
         <div className="summary-card">
           <div className="line">
-            <span>{t('checkout.subTotal', 'Sub Total')}</span>
+            <span>{isAz ? 'Ara cəm' : t('checkout.subTotal', 'Sub Total')}</span>
             <span>${total.toFixed(2)}</span>
           </div>
           <div className="big-total">
@@ -251,19 +350,12 @@ const Checkout = () => {
             <strong>${total.toFixed(2)}</strong>
           </div>
           <div className="ssl">
-            {t('checkout.ssl', 'Secure Payment with SSL Encryption')}
+            {isAz ? 'SSL Şifrələmə ilə Təhlükəsiz Ödəniş' : t('checkout.ssl', 'Secure Payment with SSL Encryption')}
           </div>
         </div>
 
-        {error && (
-          <div className="err">
-            <p>{error}</p>
-            {needSignIn && <Link to="/login">{t('checkout.goToSignIn', 'Sign In')}</Link>}
-          </div>
-        )}
-
         <button type="submit" className="checkout-btn">
-          {t('checkout.buyNow', 'BUY NOW!')}
+          {isAz ? 'İNDİ ÖDƏ (BUY NOW!)' : t('checkout.buyNow', 'BUY NOW!')}
         </button>
       </form>
     </div>

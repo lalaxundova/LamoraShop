@@ -90,9 +90,9 @@
         color: #111;
         margin: 0 0 20px;
 
-        @media (max-width: 576px) {
-          font-size: 16px;
-          margin-bottom: 14px;
+        del {
+          color: #999;
+          margin-right: 8px;
         }
       }
 
@@ -102,10 +102,38 @@
         color: #666;
         margin: 0 0 24px;
         word-break: break-word;
+      }
 
-        @media (max-width: 576px) {
-          font-size: 13px;
-          margin-bottom: 18px;
+      .color-box {
+        margin-bottom: 20px;
+
+        span {
+          display: block;
+          font-size: 12px;
+          color: #555;
+          margin-bottom: 10px;
+        }
+
+        .colors {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+
+          .color-swatch {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            outline: 1px solid #ddd;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+
+            &.active {
+              outline: 2px solid #111;
+              outline-offset: 2px;
+              transform: scale(1.08);
+            }
+          }
         }
       }
 
@@ -143,23 +171,82 @@
         }
       }
 
-      .add-btn {
-        max-width: 240px;
-        padding: 13px 24px;
-        background: #111;
-        color: #fff;
-        border: 1px solid #111;
-        font-size: 12px;
-        letter-spacing: 0.8px;
-        cursor: pointer;
+      .purchase-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
 
-        @media (max-width: 576px) {
-          max-width: 100%;
-          width: 100%;
+        .qty-control {
+          display: inline-flex;
+          align-items: center;
+          border: 1px solid #ddd;
+          height: 44px;
+
+          button {
+            width: 36px;
+            height: 100%;
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #111;
+
+            &:hover {
+              background: #f5f5f5;
+            }
+          }
+
+          span {
+            min-width: 34px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #111;
+          }
         }
 
-        &:hover {
-          opacity: 0.88;
+        .add-btn,
+        .wish-btn {
+          height: 44px;
+          padding: 0 22px;
+          font-size: 12px;
+          letter-spacing: 0.6px;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          transition: all 0.2s ease;
+
+          @media (max-width: 576px) {
+            flex: 1 1 100%;
+          }
+        }
+
+        .add-btn {
+          background: #111;
+          color: #fff;
+          border: 1px solid #111;
+
+          &:hover {
+            background: #c1ad71;
+            border-color: #c1ad71;
+          }
+        }
+
+        .wish-btn {
+          background: #fff;
+          color: #111;
+          border: 1px solid #111;
+
+          &:hover,
+          &.active {
+            background: #111;
+            color: #fff;
+          }
         }
       }
     }
@@ -202,7 +289,6 @@
       }
 
       button {
-        position: relative;
         background: none;
         border: none;
         padding: 4px 0;
@@ -211,10 +297,6 @@
         color: #888;
         cursor: pointer;
         text-align: left;
-
-        @media (max-width: 576px) {
-          font-size: 14px;
-        }
 
         &.active {
           color: #111;
@@ -232,11 +314,110 @@
         line-height: 1.75;
         color: #666;
         max-width: 760px;
-        margin: 0 0 36px;
-        word-break: break-word;
+        margin: 0 0 24px;
+      }
 
-        @media (max-width: 576px) {
-          margin-bottom: 24px;
+      .reviews-panel {
+        max-width: 760px;
+        margin-bottom: 28px;
+
+        .reviews-list {
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+          margin-bottom: 28px;
+
+          .review-item {
+            padding: 14px 16px;
+            background: #faf9f6;
+            border: 1px solid #ece8df;
+
+            .rev-header {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 6px;
+              font-size: 13px;
+
+              .rev-date {
+                color: #999;
+                font-size: 12px;
+              }
+            }
+
+            .rev-stars {
+              display: flex;
+              gap: 3px;
+              margin-bottom: 8px;
+              font-size: 12px;
+            }
+
+            .rev-text {
+              margin: 0;
+              font-size: 13px;
+              color: #444;
+            }
+          }
+        }
+
+        .review-form {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          padding: 18px;
+          border: 1px solid #ececec;
+          background: #fff;
+
+          h4 {
+            margin: 0;
+            font-family: serif;
+            font-size: 18px;
+            font-weight: 400;
+            color: #111;
+          }
+
+          input,
+          textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            font-size: 13px;
+            outline: none;
+
+            &:focus {
+              border-color: #c1ad71;
+            }
+          }
+
+          .rating-select {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: #555;
+
+            button {
+              background: none;
+              border: none;
+              cursor: pointer;
+              font-size: 16px;
+              padding: 2px;
+            }
+          }
+
+          .submit-review-btn {
+            align-self: flex-start;
+            padding: 10px 22px;
+            background: #111;
+            color: #fff;
+            border: none;
+            font-size: 12px;
+            cursor: pointer;
+
+            &:hover {
+              background: #c1ad71;
+            }
+          }
         }
       }
 

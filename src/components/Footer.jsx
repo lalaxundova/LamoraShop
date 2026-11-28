@@ -3,16 +3,34 @@ import { Link } from 'react-router-dom';
 import { FaFacebookF, FaWhatsapp, FaTiktok } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
 import { useTranslation } from 'react-i18next';
+import Swal from 'sweetalert2';
 import '../Scss/Footer.scss';
 
 const Footer = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isAz = i18n.language?.toLowerCase().startsWith('az');
   const [email, setEmail] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!email.trim()) return;
-    alert(`Subscribed: ${email.trim()}`);
+    if (!email.trim()) {
+      Swal.fire({
+        icon: 'warning',
+        title: isAz ? 'Diqqət' : 'Warning',
+        text: isAz ? 'Zəhmət olmasa e-poçt ünvanınızı daxil edin.' : 'Please enter your email address.',
+        confirmButtonColor: '#111',
+      });
+      return;
+    }
+
+    Swal.fire({
+      icon: 'success',
+      title: isAz ? 'Abunə oldunuz!' : 'Subscribed!',
+      text: isAz
+        ? `${email.trim()} ünvanı bülletenimizə əlavə edildi.`
+        : `${email.trim()} has been subscribed to our newsletter.`,
+      confirmButtonColor: '#111',
+    });
     setEmail('');
   };
 
@@ -44,7 +62,7 @@ const Footer = () => {
             <h3>{t('footer.aboutTitle', 'ABOUT US')}</h3>
             <ul>
               <li><Link to="/about">{t('footer.aboutLink', 'About Us')}</Link></li>
-              <li><Link to="/careers">{t('footer.careers', 'Careers')}</Link></li>
+              <li><Link to="/contact">{t('footer.careers', 'Careers')}</Link></li>
               <li><Link to="/blog">{t('footer.blog', 'Blog')}</Link></li>
             </ul>
           </div>
